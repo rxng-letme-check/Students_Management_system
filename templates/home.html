@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Student Management System{% endblock %}
+
+{% block hero %}
+<section class="home-hero">
+    <div class="hero-copy">
+        <span class="hero-welcome"><i class="fas fa-graduation-cap"></i> Welcome to Build Bright University</span>
+        <h1>Student Management <span>System</span></h1>
+        <p class="hero-kh">ប្រព័ន្ធគ្រប់គ្រងនិស្សិត</p>
+        <p class="hero-text">ស្វាគមន៍ដល់ប្រព័ន្ធគ្រប់គ្រងនិស្សិតដែលប្រើ Django Framework។</p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                {% if not user.is_staff and user.student %}
+                <a href="{% url 'students:student_detail' user.student.pk %}" class="btn btn-white btn-lg">My profile</a>
+                {% else %}
+                <a href="{% url 'students:student_list' %}" class="btn btn-white btn-lg">Browse students</a>
+                {% endif %}
+                <a href="{% url 'courses:course_list' %}" class="btn btn-ghost-light btn-lg">View courses</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-white btn-lg">Log in</a>
+                <a href="{% url 'students:register' %}" class="btn btn-ghost-light btn-lg">Register as a student</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-photo" role="img" aria-label="Build Bright University"></div>
+        <div class="hero-tag"><img src="{% static 'images/bbu-logo.png' %}" alt=""> Build Bright University</div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<!-- Key figures -->
+<div class="feature-grid">
+    {% if user.is_authenticated and not user.is_staff and user.student %}
+    <a class="feature f-blue" href="{% url 'students:student_detail' user.student.pk %}">
+        <span class="feature-ico"><i class="fas fa-user-graduate"></i></span>
+        <div><strong>សិស្ស</strong><span class="feature-num">{{ total_students }}</span><small>សិស្សសរុប</small><em>មើលប្រវត្តិរូបខ្ញុំ</em></div>
+        <i class="fas fa-arrow-right feature-go"></i>
+    </a>
+    {% else %}
+    <a class="feature f-blue" href="{% url 'students:student_list' %}">
+        <span class="feature-ico"><i class="fas fa-user-graduate"></i></span>
+        <div><strong>សិស្ស</strong><span class="feature-num">{{ total_students }}</span><small>សិស្សសរុប</small><em>មើលលម្អិត</em></div>
+        <i class="fas fa-arrow-right feature-go"></i>
+    </a>
+    {% endif %}
+    <a class="feature f-teal" href="{% url 'courses:course_list' %}">
+        <span class="feature-ico"><i class="fas fa-book-open"></i></span>
+        <div><strong>វគ្គ</strong><span class="feature-num">{{ total_courses }}</span><small>វគ្គសរុប</small><em>មើលលម្អិត</em></div>
+        <i class="fas fa-arrow-right feature-go"></i>
+    </a>
+    <a class="feature f-orange" href="{% url 'enrollments:enrollment_list' %}">
+        <span class="feature-ico"><i class="fas fa-clipboard-list"></i></span>
+        <div><strong>ការចុះឈ្មោះ</strong><span class="feature-num">{{ total_enrollments }}</span><small>ការចុះឈ្មោះសរុប</small><em>មើលលម្អិត</em></div>
+        <i class="fas fa-arrow-right feature-go"></i>
+    </a>
+    <a class="feature f-purple" href="/admin/">
+        <span class="feature-ico"><i class="fas fa-shield-halved"></i></span>
+        <div><strong>Admin</strong><small>ផ្ទាំងគ្រប់គ្រង</small><em>ចូលគ្រប់គ្រង</em></div>
+        <i class="fas fa-arrow-right feature-go"></i>
+    </a>
+</div>
+
+<!-- Campus, getting started, status -->
+<div class="row g-3 mb-3">
+    <div class="col-xl-4">
+        <div class="campus-card">
+            <div class="hero-tag"><img src="{% static 'images/bbu-logo.png' %}" alt=""> Build Bright University</div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card mb-0 h-100">
+            <div class="card-body">
+                <h3 class="panel-title">ដូចម្តេច ចាប់ផ្តើម</h3>
+                <h5 class="mb-3">ត្រើងយល់ដឹង ប្រព័ន្ធគ្រប់គ្រងនិស្សិត:</h5>
+                <ol class="step-list">
+                    <li>ចូលក្នុង Admin Panel សម្រាប់ management ពេញលេញ</li>
+                    <li>ឆ្លើយ Students, Courses, Enrollments pages</li>
+                    <li>សាកល្បង REST API នៅលើ /api/ URL</li>
+                    <li>អានឯកសារលម្អិតក្នុងថត lessons/ (INSTRUCTIONS_KH.md) សម្រាប់ព័ត៌មានបន្ថែម</li>
+                    <li>ធ្វើលំហាត់ក្នុងថត lessons/ (PRACTICE_EXERCISES_KH.md) ដើម្បីរៀនអនុវត្តជាក់ស្តែង</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <div class="card mb-0 h-100">
+            <div class="card-body">
+                <h3 class="panel-title">ស្ថានភាព</h3>
+                <div class="donut" style="--p: {% widthratio active_students total_students 100 %};">
+                    <div class="donut-val"><strong>{% widthratio active_students total_students 100 %}%</strong><span>{{ active_students }} / {{ total_students }}</span></div>
+                </div>
+                <ul class="status-list">
+                    <li><strong>សិស្សដែលសកម្ម:</strong> <span class="badge bg-primary">{{ active_students }}</span></li>
+                    <li><strong>វគ្គដែលសកម្ម:</strong> <span class="badge bg-success">{{ active_courses }}</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Demo Test Accounts for All 3 Roles -->
+<div class="card rbac-wrap mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 pb-3 border-bottom">
+            <div class="d-flex align-items-center">
+                <span class="fs-2 me-3 text-warning"><i class="fas fa-key"></i></span>
+                <div>
+                    <h3 class="mb-1 fw-bold fs-4">គណនីសាកល្បងតាមតួនាទីទាំង ៣ (Demo Test Accounts for All 3 Roles)</h3>
+                    <p class="text-muted mb-0 small">
+                        សាកល្បងសិទ្ធិប្រើប្រាស់ និងប្រព័ន្ធការពារសុវត្ថិភាព (Role-Based Access Control) រវាង Admin, Teacher, និង Student:
+                    </p>
+                </div>
+            </div>
+            <span class="badge bg-primary px-3 py-2">BBU RBAC System</span>
+        </div>
+
+        <div class="row g-4">
+            {% for acc in test_accounts %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 mb-0 border {{ acc.border_class }}">
+                    <div class="card-header bg-white border-0 pt-3 pb-1 d-flex justify-content-between align-items-center">
+                        <span class="fs-3 text-warning"><i class="fas {% if forloop.counter == 1 %}fa-crown{% elif forloop.counter == 2 %}fa-chalkboard-user{% else %}fa-user-graduate{% endif %}"></i></span>
+                        <span class="badge {{ acc.badge_class }} py-2 px-3 fw-semibold">{{ acc.badge }}</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="fw-bold mb-2">{{ acc.role_title }}</h5>
+                        <p class="text-muted small mb-3">{{ acc.description }}</p>
+
+                        <div class="cred-box mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <span class="text-secondary small fw-bold">Username:</span>
+                                <div class="d-flex align-items-center">
+                                    <code class="fs-6 fw-bold me-2">{{ acc.username }}</code>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="copyToClipboard('{{ acc.username }}', this)" title="Copy username"><i class="far fa-copy me-1"></i>Copy</button>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-secondary small fw-bold">Password:</span>
+                                <div class="d-flex align-items-center">
+                                    <code class="fs-6 fw-bold me-2">{{ acc.password }}</code>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="copyToClipboard('{{ acc.password }}', this)" title="Copy password"><i class="far fa-copy me-1"></i>Copy</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 flex-grow-1">
+                            <strong class="small text-muted d-block mb-1">វិសាលភាពសិទ្ធិ (Access Scope):</strong>
+                            <ul class="list-unstyled small mb-0">
+                                {% for s in acc.scope %}
+                                <li class="mb-1 text-secondary">
+                                    <i class="fas fa-check-circle text-success me-1"></i> {{ s }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <div class="mt-auto pt-2">
+                            {% if user.is_authenticated and user.username == acc.username %}
+                            <div class="alert alert-success py-2 text-center small mb-0">
+                                <i class="fas fa-circle-check me-1"></i> កំពុង Login ជាមួយគណនីនេះ (Active)
+                            </div>
+                            {% else %}
+                            <a href="{{ acc.login_url }}" class="btn {{ acc.btn_class }} btn-sm w-100 py-2 fw-semibold">
+                                {{ acc.button_text }} &rarr;
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Useful links -->
+<h3 class="section-title">ឯកសារមានប្រយោជន៍</h3>
+<div class="row g-3">
+    <div class="col-md-4">
+        <a class="link-chip" href="https://docs.djangoproject.com/" target="_blank">
+            <i class="fas fa-book"></i> Django Documentation <i class="fas fa-arrow-up-right-from-square ext"></i>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="link-chip" href="https://www.django-rest-framework.org/" target="_blank">
+            <i class="fas fa-plug"></i> Django REST Framework <i class="fas fa-arrow-up-right-from-square ext"></i>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="link-chip" href="https://getbootstrap.com/" target="_blank">
+            <i class="fab fa-bootstrap"></i> Bootstrap Documentation <i class="fas fa-arrow-up-right-from-square ext"></i>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyToClipboard(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+            showCopiedFeedback(btn);
+        }).catch(function(err) {
+            fallbackCopy(text, btn);
+        });
+    } else {
+        fallbackCopy(text, btn);
+    }
+}
+
+function fallbackCopy(text, btn) {
+    const tempInput = document.createElement('input');
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(tempInput);
+    showCopiedFeedback(btn);
+}
+
+function showCopiedFeedback(btn) {
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check me-1"></i>Copied';
+    btn.classList.remove('btn-outline-secondary');
+    btn.classList.add('btn-success');
+    setTimeout(function() {
+        btn.innerHTML = originalText;
+        btn.classList.remove('btn-success');
+        btn.classList.add('btn-outline-secondary');
+    }, 1500);
+}
+</script>
+{% endblock %}

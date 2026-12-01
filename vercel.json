@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "student_system/wsgi.py": {
+      "maxDuration": 30,
+      "excludeFiles": "{.env/**,lessons/**,development_plan/**,staticfiles/**,media/**,db.sqlite3,**/*.md,setup.sh,build.sh,Procfile,render.yaml}"
+    }
+  }
+}

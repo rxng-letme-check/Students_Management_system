@@ -1,0 +1,3 @@
+Put your Build Bright University campus photo here as: bbu-campus.jpg
+(landscape, about 1600x1000). It appears automatically in the home page hero and the campus card.
+Until then the BBU logo is shown instead.

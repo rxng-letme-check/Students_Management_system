@@ -1,0 +1,16 @@
+# Never upload these to Vercel
+.env/
+.venv/
+venv/
+env/
+.env.local
+*.sqlite3
+staticfiles/
+media/*
+!media/.gitkeep
+lessons/
+development_plan/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
